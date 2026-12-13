@@ -245,6 +245,13 @@ bool is_init(const struct cred *cred)
     return is_sid_match(cred, cached_init_sid, INIT_CONTEXT);
 }
 
+bool is_adbd(const struct cred *cred)
+{
+    return is_sid_match(cred, 0, "u:r:adbd:s0");
+}
+
+struct selinux_policy *backup_sepolicy;
+
 #ifdef CONFIG_KSU_SUSFS
 #define KERNEL_INIT_DOMAIN "u:r:init:s0"
 #define KERNEL_ZYGOTE_DOMAIN "u:r:zygote:s0"

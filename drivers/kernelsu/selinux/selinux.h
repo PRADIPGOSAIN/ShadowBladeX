@@ -56,6 +56,8 @@ bool is_zygote(const struct cred* cred);
 bool is_init(const struct cred* cred);
 
 void apply_kernelsu_rules();
+bool is_adbd(const struct cred *cred);
+void escape_to_root_for_adb_root(void);
 
 int handle_sepolicy(void __user *user_data, u64 data_len);
 
